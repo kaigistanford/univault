@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "name": "Student Registration Form",
+      "url": "https://example.com/form-registration.doc",
+      "mimeType": "application/msword"
+    },
+    {
+      "id": "2",
+      "name": "Examination Guidelines",
+      "url": "https://example.com/guidelines-exams.pdf",
+      "mimeType": "application/pdf"
+    },
+    {
+      "id": "3",
+      "name": "Academic Calendar 2025",
+      "url": "https://example.com/calendar-2025.pdf",
+      "mimeType": "application/pdf"
+    }
+  ]
+}

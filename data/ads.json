@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "name": "Ad Banner 1",
+      "url": "https://via.placeholder.com/800x300?text=Your+First+Ad",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "2",
+      "name": "Ad Banner 2",
+      "url": "https://via.placeholder.com/800x300?text=Another+Ad",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "3",
+      "name": "Promo Video",
+      "url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "mimeType": "video/mp4"
+    }
+  ]
+}

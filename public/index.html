@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniVault - IRDP Resources</title>
+    	<script src="./vue.global.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --accent-color: #ff6b00;
+            --light-color: #f4f4f9;
+            --dark-color: #333;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        #app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 0;
+            margin-bottom: 2px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu li a.active {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .sidebar-menu li a.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background-color: var(--accent-color);
+        }
+
+        .sidebar-menu li a i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .ad-banner {
+            margin: 20px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+        }
+
+        .ad-banner img, .ad-banner video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--border-radius);
+        }
+
+        /* Content Styles */
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: white;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        h1.section-header::after {
+            width: 120px;
+        }
+
+        /* Card and Resource Styles */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .resource-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .resource-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .resource-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .resource-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #bd2130;
+            transform: translateY(-2px);
+        }
+
+        /* Error and Status Messages */
+        .error-message {
+            background-color: #ffeeee;
+            color: #d32f2f;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .status-message {
+            background-color: #e3f2fd;
+            color: var(--primary-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Cover Page Generator Styles */
+        .cover-page-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background-color: #f9f9f9;
+        }
+        .cover-page-form input, .cover-page-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .member {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .member input {
+            flex: 1;
+        }
+
+        /* Timetable & Lecturers Table Styles */
+        .timetable-table, .lecturer-list {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .timetable-table th, .timetable-table td, .lecturer-list th, .lecturer-list td {
+            padding: 12px;
+            border: 1px solid #eee;
+            text-align: left;
+            vertical-align: top;
+        }
+        .timetable-table th, .lecturer-list th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        .timetable-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .timetable-cell-content {
+            font-size: 0.85em;
+        }
+        .lecturer-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .lecturer-item:last-child {
+            border-bottom: none;
+        }
+        .lecturer-item .name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .lecturer-item .modules {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+        /* Homepage Enhancements */
+        .home-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .home-feature-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+        }
+        .home-feature-card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .home-feature-card p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        .feature-card .icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .feature-card h4 {
+            font-size: 1.2em;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        .feature-card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+					/* --- New Ad Carousel Styles --- */
+.ad-carousel-container {
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.ad-carousel {
+    max-width: 1000px;
+    margin: auto;
+    overflow: hidden;
+    /* This creates a soft fade-out effect on the edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ad-scroller {
+    display: flex;
+    gap: 20px;
+    width: max-content; /* Allows the container to be wider than the screen */
+    animation: scroll 30s linear infinite;
+}
+
+.ad-scroller:hover {
+    animation-play-state: paused; /* Pause the scroll on hover */
+}
+
+/* The animation that moves the scroller */
+@keyframes scroll {
+    to {
+        transform: translateX(calc(-50% - 10px)); /* Moves exactly half the width */
+    }
+}
+
+.ad-card {
+    flex-shrink: 0;
+    width: 300px; /* Each card has a fixed width */
+    height: 180px; /* Each card has a fixed height */
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ad-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.ad-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the card area without distortion */
+}
+        /* Footer Styles */
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .home-layout {
+                flex-direction: column;
+            }
+            #app-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="app-container">
+        <div class="sidebar">
+            <div>
+                <div class="sidebar-header">
+                    <h2><i class="fas fa-graduation-cap"></i> <span>UniVault</span></h2>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" @click="setActiveSection('home')" :class="{ active: currentSection === 'home' }"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="#" @click="setActiveSection('resources')" :class="{ active: currentSection === 'resources' }"><i class="fas fa-book"></i> <span>Resources</span></a></li>
+                    <li><a href="#" @click="setActiveSection('forms')" :class="{ active: currentSection === 'forms' }"><i class="fas fa-file-alt"></i> <span>Forms</span></a></li>
+                    <li><a href="#" @click="setActiveSection('coverPage')" :class="{ active: currentSection === 'coverPage' }"><i class="fas fa-file-pdf"></i> <span>Cover Pages</span></a></li>
+                    <li><a href="#" @click="setActiveSection('timetables')" :class="{ active: currentSection === 'timetables' }"><i class="fas fa-calendar-alt"></i> <span>Timetables</span></a></li>
+                    <li><a href="#" @click="setActiveSection('lecturers')" :class="{ active: currentSection === 'lecturers' }"><i class="fas fa-chalkboard-teacher"></i> <span>Lecturers</span></a></li>
+                </ul>
+            </div>
+            <div class="ad-banner">
+                <img v-if="currentAd && (currentAd.name.endsWith('.png') || currentAd.name.endsWith('.jpg'))" :src="currentAd.url" alt="Ad Banner">
+                <video v-else-if="currentAd && currentAd.name.endsWith('.mp4')" :src="currentAd.url" autoplay muted loop></video>
+                <div v-else class="status-message">
+                    <i class="fas fa-info-circle"></i> Loading ads...
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="main-content">
+                <!-- Home Section -->
+                <div v-show="currentSection === 'home'" class="home-section">
+                    <h1 class="section-header">Welcome to UniVault!</h1>
+                    <div class="home-main">
+                        <div class="home-feature-card">
+                            <h3>Your Ultimate Student Companion</h3>
+                            <p>Access everything you need for academic success, right here at your fingertips.</p>
+                        </div>
+                        <div class="feature-grid">
+                            <div class="feature-card" @click="setActiveSection('resources')">
+                                <i class="icon fas fa-book-reader"></i>
+                                <h4>Academic Resources</h4>
+                                <p>Get all your lecture notes, past papers, and reading materials in one place.</p>
+                            </div>
+                            <div class="feature-card" @click="setActiveSection('forms')">
+                                <i class="icon fas fa-file-alt"></i>
+                                <h4>Important Forms</h4>
+                                <p>Quickly access and download essential forms and official college documents.</p>
+                            </div>
+                            <div class="feature-card" @click="setActiveSection('coverPage')">
+                                <i class="icon fas fa-file-pdf"></i>
+                                <h4>Cover Page Generator</h4>
+                                <p>Effortlessly create professional-looking cover pages for your assignments.</p>
+                            </div>
+                            <div class="feature-card" @click="setActiveSection('timetables')">
+                                <i class="icon fas fa-calendar-alt"></i>
+                                <h4>Timetables</h4>
+                                <p>Stay organized with a clear view of your class schedules and exam dates.</p>
+                            </div>
+                        </div>
+                    </div>
+							<div class="ad-carousel-container">
+    <h3 class="section-header">Our Partners & Sponsors</h3>
+    <div class="ad-carousel" data-speed="fast">
+        <div class="ad-scroller">
+            <div class="ad-card" v-for="ad in sideAds" :key="'first-' + ad.name">
+                <img :src="ad.url" :alt="ad.name">
+            </div>
+            <div class="ad-card" v-for="ad in sideAds" :key="'second-' + ad.name" aria-hidden="true">
+                <img :src="ad.url" :alt="ad.name">
+            </div>
+        </div>
+    </div>
+</div>
+                    <div v-if="resourcesError" class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i> {{ resourcesError }}
+                    </div>
+                    <div v-if="formsError" class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i> {{ formsError }}
+                    </div>
+                </div>
+
+                <!-- Resources Section -->
+                <div v-show="currentSection === 'resources'">
+                    <h2 class="section-header">Resources</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" v-model="searchQuery" placeholder="Search for a module or document...">
+                    </div>
+                    <div v-if="loading" class="status-message">
+                        <i class="fas fa-spinner fa-spin"></i> Loading resources...
+                    </div>
+                    <ul v-else class="resource-list">
+                        <li v-for="resource in filteredResources" :key="resource.url" class="resource-item">
+                            <div class="resource-name">{{ resource.name }}</div>
+                            <div class="resource-actions">
+                                <a :href="resource.url" target="_blank" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a :href="resource.url" download :download="resource.name" class="btn btn-outline btn-sm">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </li>
+                        <li v-if="filteredResources.length === 0 && !loading" class="empty-state">
+                            <p>No resources found. Try a different search term.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Forms Section -->
+                <div v-show="currentSection === 'forms'">
+                    <h2 class="section-header">Important Forms & Guidelines</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" v-model="formsSearchQuery" placeholder="Search for a form...">
+                    </div>
+                    <div v-if="formsLoading" class="status-message">
+                        <i class="fas fa-spinner fa-spin"></i> Loading forms...
+                    </div>
+                    <ul v-else class="resource-list">
+                        <li v-for="form in filteredForms" :key="form.url" class="resource-item">
+                            <div class="resource-name">{{ form.name }}</div>
+                            <div class="resource-actions">
+                                <a :href="form.url" target="_blank" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <a :href="form.url" download :download="form.name" class="btn btn-outline btn-sm">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </li>
+                        <li v-if="filteredForms.length === 0 && !formsLoading" class="empty-state">
+                            <p>No forms found. Try a different search term.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cover Page Section -->
+                <div v-show="currentSection === 'coverPage'">
+                    <h2 class="section-header">Cover Page Generator</h2>
+                    <div class="card">
+                        <p>This feature allows you to generate a printable cover page for your assignments. Simply fill in the details below and click "Print / Save".</p>
+                        <div style="display: flex; gap: 15px; margin: 20px 0;">
+                            <button @click="currentCoverPageType = 'individual'" :class="['btn', { 'btn-primary': currentCoverPageType === 'individual', 'btn-outline': currentCoverPageType !== 'individual' }]">
+                                Individual
+                            </button>
+                            <button @click="currentCoverPageType = 'group'" :class="['btn', { 'btn-primary': currentCoverPageType === 'group', 'btn-outline': currentCoverPageType !== 'group' }]">
+                                Group
+                            </button>
+                        </div>
+
+                        <form id="individual-form" class="cover-page-form" v-show="currentCoverPageType === 'individual'">
+                            <input type="text" v-model="individualData.course" placeholder="Course Name" required>
+                            <input type="text" v-model="individualData.module" placeholder="Module Name" required>
+                            <input type="text" v-model="individualData.code" placeholder="Module Code" required>
+                            <input type="text" v-model="individualData.lecturer" placeholder="Lecturer's Name" required>
+                            <input type="text" v-model="individualData.student" placeholder="Student Name" required>
+                            <input type="text" v-model="individualData.reg" placeholder="Registration Number" required>
+                            <textarea v-model="individualData.question" placeholder="Question (optional)"></textarea>
+                            <input type="date" v-model="individualData.date">
+                            <button type="button" class="btn btn-primary" @click="printIndividualCoverPage">
+                                <i class="fas fa-print"></i> Print / Save
+                            </button>
+                        </form>
+
+                        <form id="group-form" class="cover-page-form" v-show="currentCoverPageType === 'group'">
+                            <input type="text" v-model="groupData.course" placeholder="Course Name" required>
+                            <input type="text" v-model="groupData.module" placeholder="Module Name" required>
+                            <input type="text" v-model="groupData.code" placeholder="Module Code" required>
+                            <input type="text" v-model="groupData.instructor" placeholder="Module Instructor" required>
+                            <div id="members">
+                                <label>Group Members:</label>
+                                <div class="member" v-for="(member, index) in groupData.members" :key="index">
+                                    <input type="text" v-model="member.name" :placeholder="'Student ' + (index + 1) + ' Name'" required>
+                                    <input type="text" v-model="member.reg" :placeholder="'Reg ' + (index + 1) + ' Number'" required>
+                                    <button type="button" class="btn btn-danger btn-sm" @click="removeMember(index)" v-if="groupData.members.length > 1"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline" @click="addMember"><i class="fas fa-plus-circle"></i> Add Member</button>
+                            <textarea v-model="groupData.question" placeholder="Questions (optional)"></textarea>
+                            <input type="date" v-model="groupData.date">
+                            <button type="button" class="btn btn-primary" @click="printGroupCoverPage">
+                                <i class="fas fa-print"></i> Print / Save
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Timetables Section -->
+                <div v-show="currentSection === 'timetables'">
+                    <h2 class="section-header">Timetables</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" v-model="timetableSearchQuery" placeholder="Search for a program or lecturer...">
+                    </div>
+                    <div v-if="filteredTimetables.length > 0" class="card">
+                        <div v-for="program in filteredTimetables" :key="program.name">
+                            <h3>{{ program.name }} Timetable</h3>
+                            <div class="timetable-table-container" style="overflow-x: auto;">
+                                <table class="timetable-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Monday</th>
+                                            <th>Tuesday</th>
+                                            <th>Wednesday</th>
+                                            <th>Thursday</th>
+                                            <th>Friday</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="timeSlot in Object.keys(program.schedule)" :key="timeSlot">
+                                            <td>{{ timeSlot }}</td>
+                                            <td v-for="day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']" :key="day" :style="getModuleStyles(program.schedule[timeSlot][day])">
+                                                <div v-if="program.schedule[timeSlot][day] !== '---'" class="timetable-cell-content">
+                                                    <strong>{{ getModuleDetails(program.schedule[timeSlot][day]).name }}</strong><br>
+                                                    <small>{{ program.schedule[timeSlot][day] }}</small><br>
+                                                    <small>Lecturer: {{ getModuleDetails(program.schedule[timeSlot][day]).lecturer }}</small>
+                                                </div>
+                                                <span v-else>---</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="empty-state">
+                        <p>No timetables found for your search.</p>
+                    </div>
+                </div>
+
+                <!-- Lecturers Section -->
+                <div v-show="currentSection === 'lecturers'">
+                    <h2 class="section-header">Lecturers</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" v-model="lecturerSearchQuery" placeholder="Search for a lecturer...">
+                    </div>
+                    <div v-if="filteredLecturers.length > 0" class="card">
+                        <div class="lecturer-list">
+                            <div v-for="lecturer in filteredLecturers" :key="lecturer.name" class="lecturer-item">
+                                <span class="name">{{ lecturer.name }}</span>
+                                <span class="modules">
+                                    <strong>Modules:</strong> {{ lecturer.modules.join(', ') }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="empty-state">
+                        <p>No lecturers found for your search.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Developed by Mewik Studios</p>
+                <p>Contact: <a href="https://wa.me/255621501329" target="_blank"><i class="fab fa-whatsapp"></i> +255 621 501 329 (WhatsApp)</a>, <a href="tel:+255780580470"><i class="fas fa-phone"></i> +255 780 580 470</a></p>
+                <p>All rights reserved &copy; Mewik Studios 2025</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const { createApp, ref, computed, onMounted } = Vue;
+
+    createApp({
+        setup() {
+            // State variables
+            const currentSection = ref('home');
+            const currentCoverPageType = ref('individual');
+            const resources = ref([]);
+            const forms = ref([]);
+            const searchQuery = ref('');
+            const loading = ref(true);
+            const formsSearchQuery = ref('');
+            const formsLoading = ref(true);
+            const timetableSearchQuery = ref('');
+            const lecturerSearchQuery = ref('');
+            const ads = ref([]);
+            const currentAd = ref(null);
+            const resourcesError = ref('');
+            const formsError = ref('');
+
+            // Data for cover page generator
+            const individualData = ref({
+                course: '', module: '', code: '', lecturer: '',
+                student: '', reg: '', question: '',
+                date: new Date().toISOString().substr(0, 10)
+            });
+
+            const groupData = ref({
+                course: '', module: '', code: '', instructor: '',
+                members: [{ name: '', reg: '' }],
+                question: '', date: new Date().toISOString().substr(0, 10)
+            });
+
+            // Hardcoded module and lecturer data (this stays the same)
+            const modulesData = [
+                { code: 'BTCAFDFAF04207', name: 'Procurement Supply', lecturer: 'Mr. Thobias Kyomo, Mr. James Ngeleja' },
+                { code: 'BTCAFDFAF04208', name: 'Taxation', lecturer: 'Mr. James Ngeleja' },
+                { code: 'BTCAFDFAF04209', name: 'Information Communication Technology', lecturer: 'Ms. Pwali Mwigune' },
+                { code: 'BTCAFDFAF04210', name: 'Marketing Strategies', lecturer: 'Mr. Elia Mligo' },
+                { code: 'BTCAFDFAF04211', name: 'Microfinance Institution', lecturer: 'Mr. Sabas Jumbe' },
+                { code: 'BTCAFDFAFO4106', name: 'Development Studies', lecturer: 'Ms. Sekela Minga' },
+                { code: 'BTCDAMDAT04201', name: 'Basic Principles of Development and Conflict Mnagement', lecturer: 'Mr. Eston Ngilangwa' },
+                { code: 'BTCDAMDAT04202', name: 'Basic of Entrepreneurship and Business Management', lecturer: 'Mr. Gideon Nsabi' },
+                { code: 'BTCDAMDAT04203', name: 'Studio Work: Local Government Structure', lecturer: 'Mr. Yakobo Kiwawa' },
+                { code: 'BTCDAMDAT04204', name: 'Office Management Skills', lecturer: 'Mr. Mbaruku Mbarauku' },
+                { code: 'BTCDAMDAT04205', name: 'Basic Principles of Law and Good Governance', lecturer: 'Ms. Caroline Mbelle' },
+                { code: 'BTCDAMDAT04206', name: 'Principle of Accounting', lecturer: 'Mr. James Ngeleja' },
+                { code: 'BTCDAMDAT04207', name: 'Basic of Microfinance', lecturer: 'Mr. Sabas Jumbe' },
+                { code: 'BTCDAM+BTCRDPRDP04202', name: 'Basic project Planning and Management', lecturer: 'Mr. Leonald Mapunda' },
+                { code: 'BTCICTDFITT4206', name: 'Computer Security and Networking', lecturer: 'Ms. Pwali Mwigune' },
+                { code: 'BTCICTDFITT4207', name: 'Internet and Web Technology', lecturer: 'Mr. Stephen Lugaimukamu' },
+                { code: 'BTCICTDFITT4208', name: 'Electronic Business Operations', lecturer: 'Mr. Pastory Kulwa' },
+                { code: 'BTCICTDFITT4209', name: 'Multimedia Technology', lecturer: 'Mr. John Mtawa' },
+                { code: 'BTCICTDFITT4210', name: 'Studio Work: Practical Training', lecturer: 'Mr. Shukran Sanga' },
+                { code: 'BTCURPUPT04207', name: 'URP-Information Communication Technology', lecturer: 'Mr. Shukran Sanga' },
+                { code: 'BTCURPUPT04208', name: 'Urban and Regional Planning', lecturer: 'Ms. Sara Katunzi' },
+                { code: 'BTCURPUPT04209', name: 'Physical Infrastructure Planning', lecturer: 'Ms. Amina Kimangano' },
+                { code: 'BTCURPUPT04210', name: 'Landscaping', lecturer: 'Ms. Janeth Augustino' },
+                { code: 'BTCURPUPT04211', name: 'Computer Aided Design(CAD) and Catography', lecturer: 'Mr. Rogasian Chrispini' },
+                { code: 'BTCURPUPT04212', name: 'Village Settlement Planning Studio', lecturer: 'Ms. Sara Katunzi' },
+                { code: 'BTCRDPDAT04202', name: 'Basics of Entrepreneurship and Business Management', lecturer: 'Ms. Agness Kimwaga' },
+                { code: 'BTCRDPRDT04201', name: 'Basic Elements of Rural Sociology', lecturer: 'Ms. Flora Mlage' },
+                { code: 'BTCRDPRDT04203', name: 'Local Government Practices and Professional Ethics', lecturer: 'Mr. Liberatore Nhemati' },
+                { code: 'BTCRDPRDT04204', name: 'Basics of Development Management and Public Administration', lecturer: 'Mr. Nicholaus Elihaki' },
+                { code: 'BTCRDPRDT04205', name: 'Basic Elements of Environment and Development', lecturer: 'Ms. Mwasiti Ally' },
+                { code: 'BTCRDPRDT04206', name: 'Book Keeping', lecturer: 'Mr. Simon Masanja' },
+                { code: 'BTCRDPRDT04207', name: 'Studio Work: Writing Skills and Field work Practices', lecturer: 'Mr. Kurijilwa Mugeta' },
+                { code: 'BTCCDCOT04202', name: 'Community Development Principles and Approaches', lecturer: 'Ms. Fausta Senga' },
+                { code: 'BTCCDCOT04205', name: 'Microfinance Management', lecturer: 'Mr. Liberatore Nhemati' },
+                { code: 'BTCCDCOT04207', name: 'Gender and Development', lecturer: 'Ms. Janeth Migamba' },
+                { code: 'BTCCDCOT04208', name: 'Entrepreneurship Development', lecturer: 'Ms. Tabitha Kiheka' },
+                { code: 'BTCCDCOT04210', name: 'Social Psychology', lecturer: 'Ms. Mwajabu Mashinde' },
+                { code: 'BTCCDCOT04212', name: 'Creativity and Innovation', lecturer: 'Mr. Juma Chikandanga' },
+                { code: 'BTCCDCOT04214', name: 'Field Practical Training', lecturer: 'Ms. Mwajabu Mashinde' },
+                { code: 'TCDAMDAT05201', name: 'Fundamentals of Development Studies', lecturer: 'Ms. Sekela Minga' },
+                { code: 'TCDAMDAT05202', name: 'Development Administartion and Management', lecturer: 'Mr. Nicholaus Elihaki' },
+                { code: 'TCDAMDAT05203', name: 'Community Behaviour and Leadership', lecturer: 'Mr. Eric Eponda' },
+                { code: 'TCDAMDAT05204', name: 'Office Management Skills', lecturer: 'Mr. Mbaruku Mbarauku' },
+                { code: 'TCDAMDAT05205', name: 'Local Government Administration and Management Structure', lecturer: 'Mr. Yakobo Kiwawa' },
+                { code: 'TCDAMDPT05203', name: 'Principle of Entrepreneurship', lecturer: 'Mr. Solomon Mushi' },
+                { code: 'TCDAMDPT05201', name: 'Fundametal of sociology', lecturer: 'Mr. Eston Ngilangwa' },
+                { code: 'TCDAMDPT05202', name: 'Basic Principleof Project Planning and mangement', lecturer: 'Mr. Nestory Maguja' },
+                { code: 'TCDAMDPT05204', name: 'Studio Work; Ward Socio-Economic Profile', lecturer: 'Mr. Luhuvilo Lupondo' },
+                { code: 'TCICTDFITT05207', name: 'Computer Network Design', lecturer: 'Ms. Pwali Mwigune' },
+                { code: 'TCICTDFITT05208', name: 'Object-Oriented Programming (Java)', lecturer: 'Mr. Stephen Lugaimukamu' },
+                { code: 'TCICTDFITT05209', name: 'Computer Architecture', lecturer: 'Mr. Fred Mhayaya' },
+                { code: 'TCICTDFITT05210', name: 'Programming Language (C++)', lecturer: 'Mr. Uforo Makundi' },
+                { code: 'TCICTDFITT05211', name: 'ICT Entrepreurship', lecturer: 'Mr. Elia Mligo' },
+                { code: 'TCICTDFITT05213', name: 'Studio Work: Practical Training', lecturer: 'Mr. Michael Msacky' },
+                { code: 'TCDPDPT05201', name: 'Fundamentals of Sociology', lecturer: 'Ms. Elizabeth Mungo' },
+                { code: 'TCDPDPT05202', name: 'Basic Principles of Project Planning and Management', lecturer: 'Ms. Praxeda Swai' },
+                { code: 'TCDPDPT05203', name: 'Principles of Entrepreneurship', lecturer: 'Mr. Solomon Mushi' },
+                { code: 'TCDPDPT05205', name: 'Natural Resource Management', lecturer: 'Ms. Mwasiti Ally' },
+                { code: 'TCDPDAT05206', name: 'Agriculture Development Planning', lecturer: 'Mr. Simon Masanja' },
+                { code: 'TCDPDAT05201', name: 'Fundamentals of Development studies', lecturer: 'Mr. Lusubisyo Njela' },
+                { code: 'TCDPDPT05204', name: 'Studio Work: Ward Social Economic Profile', lecturer: 'Mr. Luhuvilo Lupondo' },
+                { code: 'TCDPDAT05204', name: 'Office Management Skills', lecturer: 'Ms. Monica Bayuni' },
+                { code: 'TCCDCOT05203', name: 'Development Studies', lecturer: 'Ms. Enea Longo' },
+                { code: 'TCCDCOT05205', name: 'Resource Management', lecturer: 'Ms. Noela Raphael' },
+                { code: 'TCCDCOT05206', name: 'Project Management', lecturer: 'Mr. Eric Eponda' },
+                { code: 'TCCDCOT05208', name: 'Adult Learning', lecturer: 'Ms. Mwajabu Mashinde' },
+                { code: 'TCCDCOT05211', name: 'Information and Communication Management', lecturer: 'Mr. Julius Tarimo' },
+                { code: 'TCCDCOT05213', name: 'Disaster Management', lecturer: 'Mr. John Adelhardus' },
+                { code: 'ODCDCOT06208', name: 'Development Policy', lecturer: 'Mr. Eric Eponda' },
+                { code: 'ODCDCOT06209', name: 'Community Leadership and Administration', lecturer: 'Ms. Adeodatha Joseph' },
+                { code: 'ODCDCOT06210', name: 'Introduction to Administrative Law', lecturer: 'Mr. Ingi Jovitha' },
+                { code: 'ODCDCOT06211', name: 'Demography', lecturer: 'Mr. Juma Chikandanga' },
+                { code: 'ODCDCOT06212', name: 'Participatory Planning', lecturer: 'Ms. Janeth Migamba' },
+                { code: 'ODDAMDAT06201', name: 'Development Studies', lecturer: 'Mr. Domic Joseph' },
+                { code: 'ODDAMDAT06202', name: 'Entrepreneurship Skills', lecturer: 'Mr. Elia Mligo' },
+                { code: 'ODDAMDAT06203', name: 'Administrative Skills', lecturer: 'Mr. Mbaruku Mbarauku' },
+                { code: 'ODDAMDAT06205', name: 'Local Government Administration and Management', lecturer: 'Mr. Gordian Josephat' },
+                { code: 'ODDAMDAT06204', name: 'Principle of Local Government Accounting', lecturer: 'Ms. Lilian Kihupi' },
+                { code: 'ODDAMDAT06206', name: 'Studio Work: Development Administration and Management Methods', lecturer: 'Mr. Godson Fute' },
+                { code: 'ODDPDPT06203', name: 'Studio Work II: Area Development Plan', lecturer: 'Mr. Kurijilwa Mugeta' },
+                { code: 'ODDPDPT06202', name: 'Environment and Development', lecturer: 'Mr. Leonald Mapunda' },
+                { code: 'ODDPDAT06201', name: 'Development Studies', lecturer: 'Ms. Tabitha Kiheka' },
+                { code: 'ODDPDAT06202', name: 'Entrepreneurship Skills', lecturer: 'Mr. Aliyamini Kiduka' },
+                { code: 'ODDPDAT06203', name: 'Administrative Skills', lecturer: 'Ms. Monica Bayuni' },
+                { code: 'ODDPDAT06204', name: 'Principles of Local Government Accounting', lecturer: 'Mr. Liberatore Nhemati' },
+                { code: 'ODDPDPT06201', name: 'Land use Planning and Management', lecturer: 'Mr. Daudi Peter' }
+            ];
+
+            const lecturersData = [
+                { name: 'Mr. Aliyamini Kiduka' }, { name: 'Mr. Daudi Peter' }, { name: 'Mr. Domic Joseph' },
+                { name: 'Mr. Elia Mligo' }, { name: 'Mr. Eric Eponda' }, { name: 'Mr. Eston Ngilangwa' },
+                { name: 'Mr. Fred Mhayaya' }, { name: 'Mr. Gideon Nsabi' }, { name: 'Mr. Godson Fute' },
+                { name: 'Mr. Gordian Josephat' }, { name: 'Mr. Ingi Jovitha' }, { name: 'Mr. James Ngeleja' },
+                { name: 'Mr. John Adelhardus' }, { name: 'Mr. John Mtawa' }, { name: 'Mr. Julius Tarimo' },
+                { name: 'Mr. Juma Chikandanga' }, { name: 'Mr. Kurijilwa Mugeta' }, { name: 'Mr. Leonald Mapunda' },
+                { name: 'Mr. Liberatore Nhemati' }, { name: 'Mr. Luhuvilo Lupondo' }, { name: 'Mr. Lusubisyo Njela' },
+                { name: 'Mr. Mbaruku Mbarauku' }, { name: 'Mr. Michael Msacky' }, { name: 'Mr. Nestory Maguja' },
+                { name: 'Mr. Nicholaus Elihaki' }, { name: 'Mr. Pastory Kulwa' }, { name: 'Mr. Rogasian Chrispini' },
+                { name: 'Mr. Sabas Jumbe' }, { name: 'Mr. Shukran Sanga' }, { name: 'Mr. Simon Masanja' },
+                { name: 'Mr. Solomon Mushi' }, { name: 'Mr. Stephen Lugaimukamu' }, { name: 'Mr. Thobias Kyomo' },
+                { name: 'Mr. Uforo Makundi' }, { name: 'Mr. Yakobo Kiwawa' }, { name: 'Ms. Adeodatha Joseph' },
+                { name: 'Ms. Agness Kimwaga' }, { name: 'Ms. Amina Kimangano' }, { name: 'Ms. Caroline Mbelle' },
+                { name: 'Ms. Elizabeth Mungo' }, { name: 'Ms. Enea Longo' }, { name: 'Ms. Fausta Senga' },
+                { name: 'Ms. Flora Mlage' }, { name: 'Ms. Janeth Augustino' }, { name: 'Ms. Janeth Migamba' },
+                { name: 'Ms. Lilian Kihupi' }, { name: 'Ms. Monica Bayuni' }, { name: 'Ms. Mwajabu Mashinde' },
+                { name: 'Ms. Mwasiti Ally' }, { name: 'Ms. Noela Raphael' }, { name: 'Ms. Praxeda Swai' },
+                { name: 'Ms. Pwali Mwigune' }, { name: 'Ms. Sara Katunzi' }, { name: 'Ms. Sekela Minga' },
+                { name: 'Ms. Tabitha Kiheka' }
+            ];
+
+            // Timetable data will now be fetched from the server
+            const timetablesData = ref([]);
+
+            // Helper functions for UI
+            const setActiveSection = (section) => {
+                currentSection.value = section;
+                window.scrollTo(0, 0);
+            };
+            const addMember = () => groupData.value.members.push({ name: '', reg: '' });
+            const removeMember = (index) => groupData.value.members.splice(index, 1);
+            
+            // Cover Page printing logic
+            const printIndividualCoverPage = () => {
+                const data = individualData.value;
+                const html = `
+                    <html><head><title>Individual Cover Page</title>
+                        <style>
+                            /* ... Your print styles ... */
+                        </style>
+                    </head><body>
+                        </body></html>
+                `;
+                const win = window.open("", "", "width=800,height=900");
+                win.document.write(html);
+                win.document.close();
+                setTimeout(() => win.print(), 500);
+            };
+
+            const printGroupCoverPage = () => {
+                const data = groupData.value;
+                const membersHtml = data.members.map(member => `...`).join('');
+                const html = `
+                    <html><head><title>Group Cover Page</title>
+                        <style>
+                           /* ... Your print styles ... */
+                        </style>
+                    </head><body>
+                        </body></html>
+                `;
+                const win = window.open("", "", "width=900,height=1000");
+                win.document.write(html);
+                win.document.close();
+                setTimeout(() => win.print(), 500);
+            };
+
+            // ======================================================
+            //       Functions to fetch REAL data from your server
+            // ======================================================
+            const fetchLocalFiles = async (endpoint, dataRef, loadingRef, errorRef) => {
+                if (loadingRef) loadingRef.value = true;
+                if (errorRef) errorRef.value = '';
+                try {
+                    const response = await fetch(`http://localhost:3000/api/${endpoint}`);
+                    if (!response.ok) {
+                        throw new Error(`Server responded with status: ${response.status}`);
+                    }
+                    const fileList = await response.json();
+                    
+                    dataRef.value = fileList.map(item => ({
+                        ...item,
+                        url: `http://localhost:3000${item.url}`
+                    }));
+
+                } catch (error) {
+                    console.error(`Error fetching ${endpoint}:`, error);
+                    if (errorRef) errorRef.value = `Failed to load ${endpoint}. Please ensure the server is running.`;
+                    dataRef.value = [];
+                } finally {
+                    if (loadingRef) loadingRef.value = false;
+                }
+            };
+            
+            const fetchAds = async () => {
+                try {
+                    const response = await fetch('http://localhost:3000/api/ads');
+                    if (!response.ok) {
+                        throw new Error(`Server responded with status: ${response.status}`);
+                    }
+                    const adData = await response.json();
+                    
+                    const fullUrlAds = adData.map(ad => ({
+                        ...ad,
+                        url: `http://localhost:3000${ad.url}`
+                    }));
+
+                    ads.value = fullUrlAds;
+                    if (ads.value.length > 0) {
+                        currentAd.value = ads.value[Math.floor(Math.random() * ads.value.length)];
+                        setInterval(() => {
+                            currentAd.value = ads.value[Math.floor(Math.random() * ads.value.length)];
+                        }, 10000);
+                    }
+                } catch (error) {
+                    console.error('Error fetching ads:', error);
+                    currentAd.value = null;
+                }
+            };
+
+            const fetchTimetables = async () => {
+                try {
+                    const response = await fetch('http://localhost:3000/api/timetables');
+                     if (!response.ok) {
+                        throw new Error(`Server responded with status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    timetablesData.value = data;
+                } catch (error) {
+                    console.error('Error fetching timetables:', error);
+                }
+            };
+
+            // This function calls all our fetching functions
+            const initServerData = () => {
+                fetchLocalFiles('resources', resources, loading, resourcesError);
+                fetchLocalFiles('forms', forms, formsLoading, formsError);
+                fetchAds();
+                fetchTimetables();
+            };
+
+            // Computed properties for searching/filtering
+            const filteredResources = computed(() => {
+                const query = searchQuery.value.toLowerCase();
+                return resources.value.filter(resource =>
+                    resource.name.toLowerCase().includes(query)
+                );
+            });
+
+            const filteredForms = computed(() => {
+                const query = formsSearchQuery.value.toLowerCase();
+                return forms.value.filter(form =>
+                    form.name.toLowerCase().includes(query)
+                );
+            });
+            
+            const getModuleDetails = (moduleCode) => {
+                const module = modulesData.find(m => m.code === moduleCode);
+                return module || { name: 'N/A', lecturer: 'N/A' };
+            };
+            
+            const getModuleStyles = (moduleCode) => {
+                if (moduleCode === '---') return '';
+                const codePrefix = moduleCode.substring(0, 5);
+                const colors = {
+                    'BTCAF': '#e3f2fd', 'BTCDA': '#e8f5e9', 'BTCICT': '#fff3e0',
+                    'BTCUR': '#f3e5f5', 'BTCRD': '#fff8e1', 'BTCCD': '#fce4ec',
+                    'TCDAM': '#e0f2f1', 'TCICT': '#e1f5fe', 'TCDPD': '#fbe9e7',
+                    'TCCDC': '#e6ee9c', 'ODCD': '#ffe0b2', 'ODDAM': '#c8e6c9',
+                    'ODDPD': '#b2dfdb',
+                };
+                return `background-color: ${colors[codePrefix] || 'white'};`;
+            };
+
+            const getModulesByLecturer = () => {
+                const map = {};
+                modulesData.forEach(module => {
+                    const lecturers = module.lecturer.split(',').map(l => l.trim());
+                    lecturers.forEach(lecturer => {
+                        if (!map[lecturer]) {
+                            map[lecturer] = [];
+                        }
+                        map[lecturer].push(`${module.code}: ${module.name}`);
+                    });
+                });
+                return map;
+            };
+
+            const modulesByLecturer = computed(() => getModulesByLecturer());
+
+            const filteredLecturers = computed(() => {
+                const query = lecturerSearchQuery.value.toLowerCase();
+                const filtered = lecturersData.filter(lecturer =>
+                    lecturer.name.toLowerCase().includes(query) || (modulesByLecturer.value[lecturer.name] || []).some(m => m.toLowerCase().includes(query))
+                );
+                return filtered.map(lecturer => ({
+                    name: lecturer.name,
+                    modules: modulesByLecturer.value[lecturer.name] || ['No modules found.']
+                }));
+            });
+
+            const filteredTimetables = computed(() => {
+                const query = timetableSearchQuery.value.toLowerCase();
+                if (!query) return timetablesData.value;
+                return timetablesData.value.filter(program =>
+                    program.name.toLowerCase().includes(query)
+                );
+            });
+            
+            const sideAds = computed(() => {
+                return ads.value.filter(ad => !ad.name.endsWith('.mp4'));
+            });
+
+            // When the app is mounted, fetch all data from the server
+            onMounted(() => {
+                initServerData();
+            });
+
+            // Return all necessary data and functions to the template
+            return {
+                currentSection, currentCoverPageType, resources, forms, searchQuery,
+                formsSearchQuery, timetableSearchQuery, lecturerSearchQuery, loading,
+                formsLoading, resourcesError, formsError, currentAd, sideAds,
+                individualData, groupData, filteredResources, filteredForms,
+                filteredTimetables, filteredLecturers, setActiveSection, addMember,
+                removeMember, printIndividualCoverPage, printGroupCoverPage,
+                getModuleDetails, getModuleStyles, timetablesData
+            };
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
